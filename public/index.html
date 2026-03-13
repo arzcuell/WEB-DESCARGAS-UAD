@@ -153,10 +153,73 @@
             <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
         </div>
     </div>
-</section>
+    </section>
 
-    <main class="container">
-        <div class="section-header">
+<section class="search-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">CONSULTA</span>
+                <h2>Clasificador Presupuestario</h2>
+                <p>Busca códigos presupuestarios de recursos y egresos del ejercicio fiscal 2025</p>
+            </div>
+            
+            <div class="classifier-search">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="classifierInput" placeholder="Buscar por código (ej: 4.01.01) o descripción...">
+                    <button id="clearClassifier" class="clear-btn" aria-label="Limpiar búsqueda">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="recursos">Recursos</button>
+                    <button class="filter-btn" data-filter="egresos">Egresos</button>
+                </div>
+            </div>
+
+            <div id="classifierResults" class="classifier-results">
+                <p class="results-hint">Ingresa un código o palabra clave para buscar</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="validator-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">HERRAMIENTAS</span>
+                <h2>Validador de Cuentas Bancarias</h2>
+                <p>Verifica la validez de cuentas bancarias venezolanas y conoce el banco associatedo</p>
+            </div>
+            
+            <div class="account-validator">
+                <div class="validator-card">
+                    <div class="validator-input-group">
+                        <label for="accountInput">Número de Cuenta:</label>
+                        <div class="validator-wrapper">
+                            <span class="validator-input-wrap">
+                                <i class="fas fa-credit-card"></i>
+                                <input type="text" id="accountInput" placeholder="Ej: 0102001234567890123456" maxlength="20">
+                                <button id="clearAccount" class="clear-btn" aria-label="Limpiar cuenta">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </span>
+                            <button id="validateAccount" class="btn-primary validator-btn">
+                                <i class="fas fa-check"></i> Validar
+                            </button>
+                        </div>
+                        <p class="input-hint">Ingresa 20 dígitos sin espacios ni guiones</p>
+                    </div>
+                </div>
+
+                <div id="validationResult" class="validation-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="downloads-section">
+        <div class="container">
+            <div class="section-header" id="downloads-section">
             <span class="section-tag">DESCARGAS</span>
             <h2>Repositorio de Archivos</h2>
             <p>Acceso directo a aplicativos, instructivos y macros oficiales del Servicio Nacional Integrado de Administración Aduanera y Tributaria.</p>
@@ -173,15 +236,26 @@
         </div>
 
         <div class="downloads-grid">
-            
             <a href="./assets/downloads/BDT_PAGOPROVEEDORES.zip" class="card type-exe" data-date="2026-01-02">
                 <div class="card-body">
                     <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
-                    <h3>APLICACION PAGO A PROVEEDORES BDT</h3>
-                    <p>Aplicación oficial para la gestión de pagos a proveedores del Banco Digital de los Trabajadores.</p>
+                    <h3>BDT PAGO PROVEEDORES</h3>
+                    <p>Aplicativo para el pago a proveedores. Actualización disponible para el ejercicio económico 2026.</p>
                 </div>
                 <div class="card-footer">
-                    <span class="file-meta"><i class="far fa-calendar-alt"></i> 02/01/2026 • 43 MB</span>
+                    <span class="file-meta"><i class="far fa-calendar-alt"></i> 02/01/2026 • 24 MB</span>
+                    <div class="btn-action">Descargar</div>
+                </div>
+            </a>
+
+            <a href="./assets/downloads/Manual_Usuario_BDT.xlsx" class="card type-xlsx" data-date="2026-01-02">
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-file-excel"></i></div>
+                    <h3>MANUAL USUARIO BDT</h3>
+                    <p>Manual de usuario del aplicativo de presupuesto. Guía completa de funcionalidades.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="file-meta"><i class="far fa-calendar-alt"></i> 02/01/2026 • 2.5 MB</span>
                     <div class="btn-action">Descargar</div>
                 </div>
             </a>
@@ -366,6 +440,18 @@
                 </div>
             </a>
 
+            <a href="./assets/downloads/MACRO_REINTEGRO_NORMATIVO.xlsm" class="card type-xlsx" data-date="2026-01-02">
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-file-code"></i></div>
+                    <h3>MACRO REINTEGRO NORMATIVO</h3>
+                    <p>Macro de Excel para cálculo de reintegro normativo. Requiere habilitación de macros.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="file-meta"><i class="far fa-calendar-alt"></i> 02/01/2026 • 850 KB</span>
+                    <div class="btn-action">Descargar</div>
+                </div>
+            </a>
+
             <a href="./assets/downloads/CALCULO REINTEGRO A NORMATIVO.xlsx" class="card type-xlsx" data-date="2026-01-02">
                 <div class="card-body">
                     <div class="card-icon"><i class="fa-solid fa-file-excel"></i></div>
@@ -378,8 +464,20 @@
                 </div>
             </a>
 
+            <a href="./assets/downloads/clasificador_presupuestario_de_recursos_y_egresos_2025.pdf" target="_blank" class="card type-pdf" data-date="2026-03-13">
+                <div class="card-body">
+                    <div class="card-icon"><i class="fa-solid fa-book"></i></div>
+                    <h3>CLASIFICADOR PRESUPUESTARIO 2025</h3>
+                    <p>Clasificador de recursos y egresos de la República Bolivariana de Venezuela. Más de 500 páginas con códigos presupuestarios oficiales.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="file-meta"><i class="far fa-calendar-alt"></i> 13/03/2026 • 4,66 MB</span>
+                    <div class="btn-action">Descargar</div>
+                </div>
+            </a>
+
         </div>
-    </main>
+    </section>
 
     <footer class="main-footer">
         <p>© 2026 Servicio Nacional Integrado de Administración Aduanera y Tributaria (SENIAT)</p>
@@ -393,16 +491,22 @@
     <div id="newsModal" class="modal-overlay">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="modal-badge">Nueva Noticia</div>
-                <button id="closeModal" class="close-btn">&times;</button>
+                <div class="modal-badge"><i class="fas fa-bell"></i>  Nueva publicación</div>
+                <button id="closeModal" class="close-btn"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body">
+                <div class="modal-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
                 <h3>Actualización de Lineamientos 2026</h3>
-                <p>Se han actualizado los manuales de procedimientos para la ejecución presupuestaria del segundo trimestre. Le invitamos a revisar la sección de <strong>Instructivos SIADM</strong>.</p>
-                <img src="./assets/images/news-thumb.jpg" alt="Noticia" style="width:100%; border-radius: 8px; margin-top: 15px; display: none;" id="newsImg">
+                <p>Se han actualizado los manuales de procedimientos para la ejecución presupuestaria del segundo trimestre. Le invitamos a revisar la sección de <strong>Instructivos SIADM</strong> para mantener sus conocimientos al día.</p>
             </div>
-            <div class="modal-footer">
-                <button id="confirmSeen" class="btn-primary">Entendido</button>
+            <div class="modal-footer-simple">
+                <button id="confirmSeen" class="modal-btn modal-btn-primary">Cerrar</button>
+                <label class="modal-checkbox">
+                    <span>No mostrar de nuevo</span>
+                    <input type="checkbox" id="dontShowAgain">
+                </label>
             </div>
         </div>
     </div>

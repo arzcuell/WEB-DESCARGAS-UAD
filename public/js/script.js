@@ -84,36 +84,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById("newsModal");
     const closeBtn = document.getElementById("closeModal");
     const confirmBtn = document.getElementById("confirmSeen");
+    const dontShowAgain = document.getElementById("dontShowAgain");
     const NEWS_ID = "noticia_febrero_2026"; 
+
+    function closeModal() {
+        if (modal) modal.style.display = "none";
+    }
+
+    function handleClose() {
+        if (dontShowAgain && dontShowAgain.checked) {
+            localStorage.setItem(NEWS_ID, "true");
+        }
+        closeModal();
+    }
 
     if (modal && !localStorage.getItem(NEWS_ID)) {
         setTimeout(() => {
-            modal.style.display = "flex";
+            if (modal) modal.style.display = "flex";
         }, 1000);
     }
 
-    function markAsRead() {
-        if (modal) modal.style.display = "none";
-        localStorage.setItem(NEWS_ID, "true");
-    }
-
     if (closeBtn) {
-        closeBtn.addEventListener("click", () => {
-            if (modal) modal.style.display = "none"; 
-        });
+        closeBtn.addEventListener("click", handleClose);
     }
 
     if (confirmBtn) {
-        confirmBtn.addEventListener("click", markAsRead);
+        confirmBtn.addEventListener("click", handleClose);
     }
 
+    // Cerrar al hacer click fuera
     if (modal) {
-        window.addEventListener("click", (e) => {
+        modal.addEventListener("click", (e) => {
             if (e.target === modal) {
-                modal.style.display = "none";
+                handleClose();
             }
         });
     }
+
+    // Cerrar con tecla Escape
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal && modal.style.display === "flex") {
+            handleClose();
+        }
+    });
 
     // --- 6. CARRUSEL DE NOTICIAS ---
     const track = document.getElementById('carouselTrack');
@@ -163,4 +176,328 @@ document.addEventListener('DOMContentLoaded', () => {
     // Inicializar carrusel al cargar
     updateCarousel();
     window.addEventListener('resize', updateCarousel);
+
+    // --- 7. BUSCADOR CLASIFICADOR PRESUPUESTARIO ---
+    const classifierInput = document.getElementById('classifierInput');
+    const clearClassifierBtn = document.getElementById('clearClassifier');
+    const classifierResults = document.getElementById('classifierResults');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    
+    let clasificadorData = { recursos: [], egresos: [] };
+    let currentFilter = 'all';
+
+    // Cargar JSON
+    fetch('./assets/data/clasificador.json')
+        .then(response => response.json())
+        .then(data => {
+            clasificadorData = data;
+        })
+        .catch(error => {
+            console.error('Error cargando clasificador:', error);
+            classifierResults.innerHTML = '<p class="no-results"><i class="fas fa-exclamation-triangle"></i><br>Error al cargar los datos</p>';
+        });
+
+    function searchClasificador(searchTerm, filter) {
+        if (!clasificadorData.recursos.length && !clasificadorData.egresos.length) {
+            return [];
+        }
+
+        const term = searchTerm.toLowerCase().trim();
+        let results = [];
+
+        // Buscar en recursos
+        if (filter === 'all' || filter === 'recursos') {
+            const recursosResults = clasificadorData.recursos.filter(item => 
+                item.codigo.includes(term) || item.nombre.toLowerCase().includes(term)
+            ).map(item => ({ ...item, tipo: 'recurso' }));
+            results = results.concat(recursosResults);
+        }
+
+        // Buscar en egresos
+        if (filter === 'all' || filter === 'egresos') {
+            const egresosResults = clasificadorData.egresos.filter(item => 
+                item.codigo.includes(term) || item.nombre.toLowerCase().includes(term)
+            ).map(item => ({ ...item, tipo: 'egreso' }));
+            results = results.concat(egresosResults);
+        }
+
+        // Limitar resultados a 50
+        return results.slice(0, 50);
+    }
+
+    function renderResults(results, searchTerm) {
+        if (!searchTerm) {
+            classifierResults.innerHTML = '<p class="results-hint">Ingresa un código o palabra clave para buscar</p>';
+            return;
+        }
+
+        if (results.length === 0) {
+            classifierResults.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-search"></i>
+                    <p>No se encontraron resultados para "${searchTerm}"</p>
+                </div>
+            `;
+            return;
+        }
+
+        let html = '';
+        results.forEach(item => {
+            // Resaltar el término buscado en el nombre
+            let nombreResaltado = item.nombre;
+            if (searchTerm) {
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                nombreResaltado = item.nombre.replace(regex, '<strong>$1</strong>');
+            }
+
+            html += `
+                <div class="result-item">
+                    <div class="result-code">${item.codigo}</div>
+                    <div class="result-name">${nombreResaltado}</div>
+                    <span class="result-type ${item.tipo}">${item.tipo === 'recurso' ? 'Recurso' : 'Egreso'}</span>
+                </div>
+            `;
+        });
+
+        if (results.length === 50) {
+            html += '<p class="results-hint">Mostrando primeros 50 resultados. Refina tu búsqueda para ver más.</p>';
+        }
+
+        classifierResults.innerHTML = html;
+    }
+
+    if (classifierInput) {
+        classifierInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value;
+            const filter = currentFilter;
+            
+            // Mostrar/ocultar botón limpiar
+            clearClassifierBtn.style.display = searchTerm ? 'flex' : 'none';
+
+            const results = searchClasificador(searchTerm, filter);
+            renderResults(results, searchTerm);
+        });
+    }
+
+    if (clearClassifierBtn) {
+        clearClassifierBtn.addEventListener('click', () => {
+            classifierInput.value = '';
+            classifierInput.dispatchEvent(new Event('input'));
+            classifierInput.focus();
+        });
+    }
+
+    // Filtros de botones
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            
+            const searchTerm = classifierInput.value;
+            const results = searchClasificador(searchTerm, currentFilter);
+            renderResults(results, searchTerm);
+        });
+    });
+
+    // --- 8. VALIDADOR DE CUENTAS BANCARIAS ---
+    const accountInput = document.getElementById('accountInput');
+    const validateAccountBtn = document.getElementById('validateAccount');
+    const clearAccountBtn = document.getElementById('clearAccount');
+    const validationResult = document.getElementById('validationResult');
+    
+    // Ocultar botón limpiar inicialmente
+    if (clearAccountBtn) clearAccountBtn.style.display = 'none';
+    
+    let bancosData = [];
+
+    // Cargar datos de bancos
+    fetch('./assets/data/bancos.json')
+        .then(response => {
+            if (!response.ok) throw new Error('Network response was not ok');
+            return response.json();
+        })
+        .then(data => {
+            bancosData = data.bancos;
+            console.log('Bancos cargados:', bancosData.length);
+        })
+        .catch(error => {
+            console.error('Error cargando bancos:', error);
+        });
+
+    function validarCuentaVenezuela(cuenta) {
+        const digitos = cuenta.replace(/\D/g, '');
+        
+        if (digitos.length !== 20) {
+            return { valido: false, mensaje: 'La cuenta debe tener 20 dígitos' };
+        }
+
+        const digitoValidador = parseInt(digitos.substring(8, 10));
+        
+        // Cadena 01: posiciones 4-7 + posiciones 10-19 (VBA: Mid(Ctta, 5, 4) + Mid(Ctta, 11, 10))
+        const cadena01 = digitos.substring(4, 8) + digitos.substring(10, 20);
+        // Cadena 02: posiciones 0-7 (VBA: Mid(Ctta, 1, 8))
+        const cadena02 = digitos.substring(0, 8);
+
+        const pesos = [3, 2, 7, 6, 5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+
+        // Calcular primer dígito
+        let a1 = 0;
+        for (let i = 0; i < 14; i++) {
+            a1 += parseInt(cadena01.charAt(i)) * pesos[i];
+        }
+
+        let b = Math.floor(a1 / 11);
+        let c1 = 11 - (a1 - b * 11);
+
+        if (c1 === 10) c1 = 0;
+        if (c1 === 11) c1 = 1;
+
+        // Calcular segundo dígito
+        let a2 = 0;
+        for (let i = 0; i < 8; i++) {
+            a2 += parseInt(cadena02.charAt(i)) * pesos[i];
+        }
+
+        b = Math.floor(a2 / 11);
+        let c2 = 11 - (a2 - b * 11);
+
+        if (c2 === 10) c2 = 0;
+        if (c2 === 11) c2 = 1;
+
+        const dv = c2 * 10 + c1;
+
+        // Debug
+        console.log('Cuenta:', digitos);
+        console.log('Cadena 01:', cadena01, 'Cadena 02:', cadena02);
+        console.log('DV esperado:', digitoValidador, 'DV calculado:', dv);
+
+        return {
+            valido: digitoValidador === dv,
+            dvCalculado: dv,
+            dvEsperado: digitoValidador
+        };
+    }
+
+    function obtenerBanco(codigo) {
+        const banco = bancosData.find(b => b.codigo === codigo);
+        return banco || { nombre: 'Banco desconocido', siglas: 'N/A', logo: null };
+    }
+
+    function obtenerLogoBanco(codigo) {
+        const banco = obtenerBanco(codigo);
+        if (banco.logo) {
+            return `./assets/data/logos/${banco.logo}`;
+        }
+        return null;
+    }
+
+    function formatearNumeroCuenta(numero) {
+        return numero.replace(/(\d{4})(?=\d)/g, '$1-');
+    }
+
+    function mostrarResultado(resultado, cuenta) {
+        const bancoCodigo = cuenta.substring(0, 4);
+        const banco = obtenerBanco(bancoCodigo);
+        const numeroFormateado = formatearNumeroCuenta(cuenta);
+        const rutaLogo = obtenerLogoBanco(bancoCodigo);
+        
+        const logoFinal = rutaLogo || './assets/data/logos/generico.png';
+
+        htmlLogo = `<img src="${logoFinal}" alt="${banco.nombre}" style="width:36px;height:36px;object-fit:contain;border-radius:8px;">`;
+
+        if (resultado.valido) {
+            validationResult.innerHTML = `
+                <div class="result-card valid">
+                    <div class="bank-logo">
+                        ${htmlLogo}
+                    </div>
+                    <div class="result-content">
+                        <div class="result-header">
+                            <span class="result-icon valid"><i class="fas fa-check-circle"></i></span>
+                            <span class="result-title valid">Cuenta Válida</span>
+                        </div>
+                        <div class="bank-name">${banco.nombre}</div>
+                        <div class="account-number">${numeroFormateado}</div>
+                    </div>
+                </div>
+            `;
+        } else {
+            validationResult.innerHTML = `
+                <div class="result-card invalid">
+                    <div class="bank-logo">
+                        ${htmlLogo}
+                    </div>
+                    <div class="result-content">
+                        <div class="result-header">
+                            <span class="result-icon invalid"><i class="fas fa-times-circle"></i></span>
+                            <span class="result-title invalid">Cuenta Inválida</span>
+                        </div>
+                        <div class="bank-name">${banco.nombre}</div>
+                        <div class="account-number">${numeroFormateado}</div>
+                        <p class="result-message">DV: ${resultado.dvEsperado} ≠ ${resultado.dvCalculado}</p>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    if (validateAccountBtn) {
+        validateAccountBtn.addEventListener('click', () => {
+            console.log('Botón validado clickeado');
+            const cuenta = accountInput.value.replace(/\s/g, '');
+            
+            if (cuenta.length === 0) {
+                accountInput.classList.add('error');
+                validationResult.innerHTML = '';
+                return;
+            }
+
+            if (cuenta.length !== 20 || !/^\d+$/.test(cuenta)) {
+                accountInput.classList.add('error');
+                validationResult.innerHTML = `
+                    <div class="result-card invalid">
+                        <div class="result-icon invalid">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="result-title invalid">Formato Inválido</div>
+                        <p class="result-message">La cuenta debe contener exactamente 20 dígitos numéricos.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            accountInput.classList.remove('error');
+            const resultado = validarCuentaVenezuela(cuenta);
+            mostrarResultado(resultado, cuenta);
+        });
+    }
+
+    // Permitir validar con Enter
+    if (accountInput) {
+        accountInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                validateAccountBtn.click();
+            }
+        });
+
+        // Limpiar error al escribir
+        accountInput.addEventListener('input', () => {
+            accountInput.classList.remove('error');
+            validationResult.innerHTML = '';
+            if (clearAccountBtn) {
+                clearAccountBtn.style.display = accountInput.value ? 'flex' : 'none';
+            }
+        });
+
+        // Botón limpiar cuenta
+        if (clearAccountBtn) {
+            clearAccountBtn.addEventListener('click', () => {
+                accountInput.value = '';
+                accountInput.classList.remove('error');
+                validationResult.innerHTML = '';
+                accountInput.focus();
+            });
+        }
+    }
 });

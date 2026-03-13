@@ -1,0 +1,33 @@
+{
+  "bancos": [
+    { "codigo": "0102", "nombre": "Banco de Venezuela, S.A.", "siglas": "BDV", "tipo": "público", "logo": "0102.png" },
+    { "codigo": "0104", "nombre": "Banco Venezolano de Crédito", "siglas": "BVC", "tipo": "privado", "logo": "0104.png" },
+    { "codigo": "0105", "nombre": "Banco Mercantil", "siglas": "BM", "tipo": "privado", "logo": "0105.svg" },
+    { "codigo": "0108", "nombre": "BBVA Provincial", "siglas": "BBVA", "tipo": "privado", "logo": "0108.svg" },
+    { "codigo": "0114", "nombre": "Banco Caribe", "siglas": "BC", "tipo": "privado", "logo": "0114.png" },
+    { "codigo": "0115", "nombre": "Banco Exterior", "siglas": "BE", "tipo": "privado", "logo": "0115.png" },
+    { "codigo": "0121", "nombre": "Banco Caroní", "siglas": "BCARONI", "tipo": "privado", "logo": "0121.png" },
+    { "codigo": "0128", "nombre": "Banco Agrícola de Venezuela", "siglas": "BAV", "tipo": "público", "logo": "0128.svg" },
+    { "codigo": "0134", "nombre": "Banesco Banco Universal", "siglas": "BANESCO", "tipo": "privado", "logo": "0134.png" },
+    { "codigo": "0137", "nombre": "Banco Sofitasa", "siglas": "BSF", "tipo": "privado", "logo": null },
+    { "codigo": "0138", "nombre": "Banco Plaza", "siglas": "BPLAZA", "tipo": "privado", "logo": null },
+    { "codigo": "0146", "nombre": "Banco Real", "siglas": "BR", "tipo": "privado", "logo": null },
+    { "codigo": "0151", "nombre": "Banco Fondo Común", "siglas": "BFC", "tipo": "privado", "logo": "0151.png" },
+    { "codigo": "0156", "nombre": "100% Banco", "siglas": "100%", "tipo": "privado", "logo": null },
+    { "codigo": "0157", "nombre": "DelSur Banco Universal", "siglas": "DELSUR", "tipo": "privado", "logo": "0157.svg" },
+    { "codigo": "0163", "nombre": "Banco del Tesoro, C.A.", "siglas": "BTESORO", "tipo": "público", "logo": "0163.png" },
+    { "codigo": "0166", "nombre": "Banco Agrícola de Venezuela", "siglas": "BAV", "tipo": "público", "logo": null },
+    { "codigo": "0168", "nombre": "100% Banco (Entidad de Ahorro)", "siglas": "100%", "tipo": "privado", "logo": "0168.png" },
+    { "codigo": "0169", "nombre": "Mi Banco (Microfinanciero)", "siglas": "MIBANCO", "tipo": "privado", "logo": "0169.png" },
+    { "codigo": "0171", "nombre": "Banco Activo", "siglas": "BA", "tipo": "privado", "logo": "0171.svg" },
+    { "codigo": "0172", "nombre": "Bancamiga Banco Universal", "siglas": "BANCAMIGA", "tipo": "privado", "logo": "0172.svg" },
+    { "codigo": "0173", "nombre": "Banco Internacional", "siglas": "BI", "tipo": "privado", "logo": null },
+    { "codigo": "0174", "nombre": "Banplus", "siglas": "BANPLUS", "tipo": "privado", "logo": "0174.png" },
+    { "codigo": "0175", "nombre": "Banco Bicentenario del Pueblo", "siglas": "Bicentenario", "tipo": "público", "logo": "0175.png" },
+    { "codigo": "0177", "nombre": "BANFANB", "siglas": "BANFANB", "tipo": "público", "logo": "0177.webp" },
+    { "codigo": "0190", "nombre": "Citibank N.A.", "siglas": "CITI", "tipo": "extranjero", "logo": null },
+    { "codigo": "0191", "nombre": "Banco Nacional de Crédito (BNC)", "siglas": "BNC", "tipo": "público", "logo": "0191.png" },
+    { "codigo": "0192", "nombre": "Banco Central de Venezuela", "siglas": "BCV", "tipo": "público", "logo": null },
+    { "codigo": "0601", "nombre": "Instituto Municipal de Crédito Popular", "siglas": "IMCP", "tipo": "público", "logo": null }
+  ]
+}
