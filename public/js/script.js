@@ -128,53 +128,75 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 6. CARRUSEL DE NOTICIAS ---
-    const track = document.getElementById('carouselTrack');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
+    // --- 6. CARRUSEL HERO DE NOTICIAS ---
+    const newsSlider = document.getElementById('newsSlider');
+    const newsPrev = document.getElementById('newsPrev');
+    const newsNext = document.getElementById('newsNext');
+    const newsDots = document.getElementById('newsDots');
     
-    let currentIndex = 0;
-
-    function getVisibleCards() {
-        const width = window.innerWidth;
-        if (width <= 480) return 1;
-        if (width <= 768) return 2;
-        return 3;
-    }
-
-    function updateCarousel() {
-        if (!track) return;
+    if (newsSlider) {
+        const slides = newsSlider.querySelectorAll('.news-slide');
+        let currentSlide = 0;
         
-        const gap = 24;
-        const cards = track.querySelectorAll('.news-card');
-        if (cards.length === 0) return;
+        // Crear dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('button');
+            dot.classList.add('news-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(index));
+            newsDots.appendChild(dot);
+        });
         
-        const cardWidth = cards[0].offsetWidth + gap;
-        const visible = getVisibleCards();
-        const maxIndex = cards.length - visible;
-
-        if (currentIndex > maxIndex) currentIndex = 0;
-        if (currentIndex < 0) currentIndex = maxIndex;
-
-        track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
-    }
-
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            currentIndex--;
-            updateCarousel();
+        const dots = newsDots.querySelectorAll('.news-dot');
+        
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            const next = (currentSlide + 1) % slides.length;
+            goToSlide(next);
+        }
+        
+        function prevSlide() {
+            const prev = (currentSlide - 1 + slides.length) % slides.length;
+            goToSlide(prev);
+        }
+        
+        if (newsNext) {
+            newsNext.addEventListener('click', () => {
+                nextSlide();
+                resetAutoSlide();
+            });
+        }
+        
+        if (newsPrev) {
+            newsPrev.addEventListener('click', () => {
+                prevSlide();
+                resetAutoSlide();
+            });
+        }
+        
+        // Auto slide
+        let autoSlideInterval = setInterval(nextSlide, 6000);
+        
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(nextSlide, 6000);
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
         });
     }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            currentIndex++;
-            updateCarousel();
-        });
-    }
-
-    // Inicializar carrusel al cargar
-    updateCarousel();
     window.addEventListener('resize', updateCarousel);
 
     // --- 7. BUSCADOR CLASIFICADOR PRESUPUESTARIO ---

@@ -40,120 +40,110 @@
         </div>
     </header>
 
-<section class="news-section-fluid">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Novedades</span>
-            <h2>Cartelera Informativa</h2>
-        </div>
-        
-        <div class="carousel-wrapper">
-            <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
-
-            <div class="carousel-window">
-                <div class="carousel-track" id="carouselTrack">
-                    <article class="news-card">
-                        <div class="card-visual">
-                            <div class="icon-circle bg-blue">
-                                <i class="fas fa-file-invoice-dollar"></i>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <span class="date">11 Feb 2026</span>
-                            <h3>Procesos SIADM</h3>
-                            <p>Nuevo instructivo para rendición de cuentas del segundo trimestre.</p>
-                        </div>
-                        <div class="card-footer-news">
-                            <a href="#" class="read-more">Leer noticia <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card">
-                        <div class="card-visual">
-                            <div class="icon-circle bg-red">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <span class="date">08 Feb 2026</span>
-                            <h3>Aplicativo BDT</h3>
-                            <p>Nueva versión del ejecutable para pagos a proveedores disponible.</p>
-                        </div>
-                        <div class="card-footer-news">
-                            <a href="#" class="read-more">Ver detalles <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card">
-                        <div class="card-visual">
-                            <div class="icon-circle bg-gold">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <span class="date">05 Feb 2026</span>
-                            <h3>Seguridad Digital</h3>
-                            <p>Actualización obligatoria de credenciales para usuarios del portal.</p>
-                        </div>
-                        <div class="card-footer-news">
-                            <a href="#" class="read-more">Actualizar <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card">
-                        <div class="card-visual">
-                            <div class="icon-circle bg-blue">
-                                <i class="fas fa-university"></i>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <span class="date">28 Ene 2026</span>
-                            <h3>Presupuesto 2026</h3>
-                            <p>Lineamientos para la elaboración del presupuesto anual de las UAD.</p>
-                        </div>
-                        <div class="card-footer-news">
-                            <a href="#" class="read-more">Ver más <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card">
-                        <div class="card-visual">
-                            <div class="icon-circle bg-red">
-                                <i class="fas fa-calendar-check"></i>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <span class="date">20 Ene 2026</span>
-                            <h3>Calendario de Cierres</h3>
-                            <p>Fechas importantes para los cierres contables del ejercicio económico.</p>
-                        </div>
-                        <div class="card-footer-news">
-                            <a href="#" class="read-more">Consultar <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="news-card">
-                        <div class="card-visual">
-                            <div class="icon-circle bg-gold">
-                                <i class="fas fa-users"></i>
-                            </div>
-                        </div>
-                        <div class="news-content">
-                            <span class="date">15 Ene 2026</span>
-                            <h3>Capacitación Personal</h3>
-                            <p>Nueva programación de talleres para el personal administrativo.</p>
-                        </div>
-                        <div class="card-footer-news">
-                            <a href="#" class="read-more">Inscribirse <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </article>
+<section class="news-hero-section">
+    <div class="news-slider" id="newsSlider">
+        <div class="news-slide active" data-slide="0">
+            <div class="news-slide-content">
+                <div class="news-slide-visual bg-gradient-blue">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <div class="news-slide-text">
+                    <span class="news-date"><i class="fas fa-calendar"></i> 11 de Febrero 2026</span>
+                    <span class="news-tag">SIADM</span>
+                    <h2>Procesos de Rendición de Cuentas</h2>
+                    <p>Se ha publicado el nuevo instructivo para la rendición de cuentas del segundo trimestre del ejercicio económico 2026. Este documento establece los procedimientos actualizados para el registro y presentación de comprobantes de gasto ante la Gerencia de Contabilidad.</p>
+                    <p>Incluye cambios importantes en los formatos de solicitud y los plazos de presentación que deben ser cumplidos por todas las Unidades Administradoras Desconcentradas.</p>
+                    <a href="#" class="news-btn">Leer noticia completa <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
+        </div>
 
-            <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        <div class="news-slide" data-slide="1">
+            <div class="news-slide-content">
+                <div class="news-slide-visual bg-gradient-red">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="news-slide-text">
+                    <span class="news-date"><i class="fas fa-calendar"></i> 8 de Febrero 2026</span>
+                    <span class="news-tag">Aplicativo</span>
+                    <h2>Nueva Versión del BDT</h2>
+                    <p>Se encuentra disponible la nueva versión del aplicativo BDT (Banco Digital de los Trabajadores) para la gestión de pagos a proveedores. Esta actualización incluye mejoras en la generación de archivos TXT y corrección de errores reportados.</p>
+                    <p>Se recomienda a todos los usuarios realizar la actualización a la brevedad posible para garantizar la compatibilidad con los procesos de pago del ejercicio 2026.</p>
+                    <a href="#" class="news-btn">Ver detalles <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-slide" data-slide="2">
+            <div class="news-slide-content">
+                <div class="news-slide-visual bg-gradient-gold">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="news-slide-text">
+                    <span class="news-date"><i class="fas fa-calendar"></i> 5 de Febrero 2026</span>
+                    <span class="news-tag">Seguridad</span>
+                    <h2>Actualización de Credenciales</h2>
+                    <p>Por directives de la Dirección de Tecnología, se establece la actualización obligatoria de credenciales para todos los usuarios del portal institucional. Esta medida responde a los protocolos de seguridad informática.</p>
+                    <p>Los usuarios deben cambiar su contraseña antes del 28 de febrero de 2026. Se proporcionan instrucciones detalladas en la sección de manuales.</p>
+                    <a href="#" class="news-btn">Actualizar credencial <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-slide" data-slide="3">
+            <div class="news-slide-content">
+                <div class="news-slide-visual bg-gradient-blue">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="news-slide-text">
+                    <span class="news-date"><i class="fas fa-calendar"></i> 28 de Enero 2026</span>
+                    <span class="news-tag">Presupuesto</span>
+                    <h2>Lineamientos Presupuesto 2026</h2>
+                    <p>Se publican los lineamientos para la elaboración del presupuesto anual de las Unidades Administradoras Desconcentradas para el ejercicio fiscal 2026. Este documento contiene las directrices emitidas por la Oficina Nacional de Presupuesto.</p>
+                    <p>Incluye las fechas límite para la presentación de propuestas y los criterios de asignación de recursos para cada área operativa.</p>
+                    <a href="#" class="news-btn">Ver más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-slide" data-slide="4">
+            <div class="news-slide-content">
+                <div class="news-slide-visual bg-gradient-red">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <div class="news-slide-text">
+                    <span class="news-date"><i class="fas fa-calendar"></i> 20 de Enero 2026</span>
+                    <span class="news-tag">Contabilidad</span>
+                    <h2>Calendario de Cierres Contables</h2>
+                    <p>Se informa el calendario oficial de cierres contables para el ejercicio económico 2026. Las UAD deben cumplir estrictamente con las fechas establecidas para garantizar la correcta presentación de informes.</p>
+                    <p>Se adjunta el cronograma detallado con las fechas de cierre mensual, trimestral y anual, así como los responsables de cada etapa del proceso.</p>
+                    <a href="#" class="news-btn">Consultar calendario <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-slide" data-slide="5">
+            <div class="news-slide-content">
+                <div class="news-slide-visual bg-gradient-gold">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="news-slide-text">
+                    <span class="news-date"><i class="fas fa-calendar"></i> 15 de Enero 2026</span>
+                    <span class="news-tag">RRHH</span>
+                    <h2>Programación de Capacitaciones</h2>
+                    <p>Se announce la nueva programación de talleres y capacitaciones para el personal administrativo de las UAD. Los módulos incluyen temas de actualización en procedimientos administrativos y manejo del sistema SIADM.</p>
+                    <p>Las inscripciones están abiertas hasta el 15 de marzo. Se otorgará certificado de participación a quienes completen al menos el 80% de las sesiones.</p>
+                    <a href="#" class="news-btn">Inscribirse <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
         </div>
     </div>
-    </section>
+
+    <button class="news-nav prev" id="newsPrev"><i class="fas fa-chevron-left"></i></button>
+    <button class="news-nav next" id="newsNext"><i class="fas fa-chevron-right"></i></button>
+    
+    <div class="news-dots" id="newsDots"></div>
+</section>
 
 <section class="search-section">
         <div class="container">
