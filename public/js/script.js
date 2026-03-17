@@ -197,6 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'ArrowRight') nextSlide();
         });
     }
+    window.addEventListener('resize', updateCarousel);
 
     // --- 7. BUSCADOR CLASIFICADOR PRESUPUESTARIO ---
     const classifierInput = document.getElementById('classifierInput');
@@ -539,6 +540,46 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.classList.add('active');
                 }
             });
+        });
+
+        // --- 10. MODALES DE CONTACTOS ---
+        const divisionCards = document.querySelectorAll('.division-card');
+        const modals = document.querySelectorAll('.division-modal');
+        
+        divisionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const division = card.getAttribute('data-division');
+                const modal = document.getElementById(`modal-${division}`);
+                if (modal) {
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+        
+        modals.forEach(modal => {
+            const closeBtn = modal.querySelector('.modal-close');
+            closeBtn.addEventListener('click', () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+        
+        // Cerrar con ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    modal.classList.remove('active');
+                });
+                document.body.style.overflow = '';
+            }
         });
     }
 });
