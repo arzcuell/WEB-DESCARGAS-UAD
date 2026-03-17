@@ -499,5 +499,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 accountInput.focus();
             });
         }
+
+        // --- 9. FAQ ACORDEÓN ---
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Cerrar todos los demás
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+                
+                // Toggle el actual
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
     }
 });

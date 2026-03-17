@@ -756,6 +756,279 @@ body {
     margin-top: 4px;
 }
 
+/* --- VIDEOS SECTION --- */
+.videos-section {
+    background: var(--bg-secondary);
+    padding: 60px 0 80px;
+}
+
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.video-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--seniat-red);
+}
+
+.video-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, var(--seniat-red) 0%, #d42028 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-icon i {
+    font-size: 2rem;
+    color: white;
+}
+
+.video-card h3 {
+    font-size: 1.1rem;
+    color: var(--seniat-dark);
+    margin-bottom: 10px;
+}
+
+.video-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.video-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    background: var(--bg-secondary);
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* --- CONTACTS SECTION --- */
+.contacts-section {
+    background: var(--bg-primary);
+    padding: 60px 0;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.contact-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--seniat-red);
+}
+
+.contact-card .contact-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(176, 13, 19, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.contact-card .contact-icon i {
+    font-size: 1.4rem;
+    color: var(--seniat-red);
+}
+
+.contact-card h3 {
+    font-size: 1rem;
+    color: var(--seniat-dark);
+    margin-bottom: 12px;
+}
+
+.contact-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contact-card p i {
+    color: var(--text-light);
+    width: 16px;
+}
+
+/* --- LINKS SECTION --- */
+.links-section {
+    background: var(--news-bg);
+    padding: 60px 0;
+}
+
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.link-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.link-card:hover {
+    border-color: var(--seniat-red);
+    box-shadow: var(--shadow-md);
+    transform: translateX(5px);
+}
+
+.link-card .link-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.link-card .link-icon i {
+    font-size: 1.2rem;
+    color: var(--seniat-red);
+}
+
+.link-card .link-info {
+    flex: 1;
+}
+
+.link-card .link-info h3 {
+    font-size: 1rem;
+    color: var(--seniat-dark);
+    margin-bottom: 4px;
+}
+
+.link-card .link-info p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.link-card > i {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* --- FAQ SECTION --- */
+.faq-section {
+    background: var(--bg-primary);
+    padding: 60px 0 80px;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.faq-item {
+    background: var(--bg-card);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-item:hover {
+    border-color: var(--seniat-red);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 20px 25px;
+    background: none;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--seniat-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+}
+
+.faq-question i {
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+    color: var(--seniat-red);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 300px;
+}
+
+.faq-answer p {
+    padding: 0 25px 20px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
 /* --- FOOTER --- */
 .main-footer { 
     background: #ffffff; 
@@ -765,6 +1038,8 @@ body {
 }
 
 .main-footer p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px; }
+
+.footer-year { color: #000000; font-weight: 700; }
 
 .contact-links {
     display: flex;
@@ -1027,6 +1302,11 @@ body {
     .carousel-track .news-card .icon-circle { width: 40px; height: 40px; font-size: 1rem; }
     .main-footer { padding: 20px 15px; }
     .main-footer p { font-size: 0.8rem; }
+
+    /* Nuevas secciones tablet */
+    .videos-grid { grid-template-columns: repeat(2, 1fr); }
+    .contacts-grid { grid-template-columns: repeat(2, 1fr); }
+    .links-grid { grid-template-columns: 1fr; }
 }
 
 /* --- RESPONSIVO MÓVIL PEQUEÑO --- */
@@ -1064,4 +1344,11 @@ body {
     .file-meta { font-size: 0.8rem; }
     .carousel-track .news-card { min-width: 100% !important; }
     .carousel-wrapper { gap: 5px; }
+    
+    /* Nuevas secciones responsive */
+    .videos-grid { grid-template-columns: 1fr; }
+    .contacts-grid { grid-template-columns: 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
+    .link-card { padding: 15px; }
+    .faq-question { font-size: 0.95rem; padding: 15px 20px; }
 }
