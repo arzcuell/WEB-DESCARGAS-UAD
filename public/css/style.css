@@ -1017,56 +1017,202 @@ body {
 
 .contacts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
-.contact-card {
+/* Division Cards - Clickable */
+.division-card {
     background: var(--bg-card);
     border-radius: 16px;
     padding: 25px;
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border);
     transition: var(--transition);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
 }
 
-.contact-card:hover {
+.division-card:hover {
     box-shadow: var(--shadow-md);
     border-color: var(--seniat-red);
+    transform: translateY(-3px);
 }
 
-.contact-card .contact-icon {
-    width: 50px;
-    height: 50px;
-    background: rgba(176, 13, 19, 0.1);
-    border-radius: 12px;
+.division-card .division-icon {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--seniat-red) 0%, #d42028 100%);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 15px;
 }
 
-.contact-card .contact-icon i {
-    font-size: 1.4rem;
-    color: var(--seniat-red);
+.division-card .division-icon i {
+    font-size: 1.5rem;
+    color: white;
 }
 
-.contact-card h3 {
-    font-size: 1rem;
+.division-card h3 {
+    font-size: 1.05rem;
     color: var(--seniat-dark);
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    font-weight: 700;
 }
 
-.contact-card p {
+.division-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Division Modal */
+.division-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.division-modal.active {
+    display: flex;
+}
+
+.division-modal .modal-content {
+    background: white;
+    border-radius: 20px;
+    max-width: 550px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.division-modal .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.division-modal .modal-close:hover {
+    background: var(--seniat-red);
+    color: white;
+}
+
+.division-modal .modal-header {
+    padding: 30px 30px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.division-modal .modal-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--seniat-red) 0%, #d42028 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+.division-modal .modal-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+.division-modal .modal-header h2 {
+    font-size: 1.5rem;
+    color: var(--seniat-dark);
+    margin: 0;
+}
+
+.division-modal .modal-body {
+    padding: 25px 30px 30px;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contact-item .contact-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--seniat-dark);
+}
+
+.contact-item .contact-role {
+    font-size: 0.85rem;
+    color: var(--seniat-red);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.contact-item .contact-phone,
+.contact-item .contact-email {
     font-size: 0.9rem;
     color: var(--text-muted);
-    margin-bottom: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+.contact-item .contact-phone i,
+.contact-item .contact-email i {
+    color: var(--text-light);
+    width: 16px;
+}
 }
 
 .contact-card p i {
