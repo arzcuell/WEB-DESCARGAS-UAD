@@ -540,49 +540,5 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
-
-        // --- 10. MODALES DE CONTACTOS ---
-        const divisionCards = document.querySelectorAll('.division-card');
-        const modals = document.querySelectorAll('.division-modal');
-        
-        console.log('Division cards found:', divisionCards.length);
-        console.log('Modals found:', modals.length);
-        
-        divisionCards.forEach(card => {
-            card.addEventListener('click', function() {
-                const division = this.getAttribute('data-division');
-                console.log('Clicked division:', division);
-                const modal = document.getElementById('modal-' + division);
-                if (modal) {
-                    modal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
-        
-        modals.forEach(modal => {
-            const closeBtn = modal.querySelector('.modal-close');
-            if (closeBtn) {
-                closeBtn.addEventListener('click', function() {
-                    modal.classList.remove('active');
-                    document.body.style.overflow = '';
-                });
-            }
-            
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
-        });
-        
-        // Cerrar con ESC
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                modals.forEach(m => m.classList.remove('active'));
-                document.body.style.overflow = '';
-            }
-        });
     }
 });
