@@ -1413,9 +1413,30 @@ body {
     border-top: 1px solid var(--border-light); 
 }
 
-.main-footer p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px; }
+.main-footer p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px; line-height: 1.4; }
 
 .footer-year { color: #000000; font-weight: 700; }
+
+.footer-rif { font-size: 0.8rem !important; color: var(--text-muted) !important; }
+
+.footer-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--seniat-red);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(176, 13, 19, 0.08);
+    transition: var(--transition);
+}
+
+.footer-contact:hover {
+    background: var(--seniat-red);
+    color: white;
+}
 
 .contact-links {
     display: flex;
@@ -1724,8 +1745,10 @@ body {
     .carousel-track .news-card .news-content p { font-size: 0.85rem; }
     .carousel-track .news-card .card-visual { padding: 15px 15px 5px 15px; }
     .carousel-track .news-card .icon-circle { width: 40px; height: 40px; font-size: 1rem; }
-    .main-footer { padding: 20px 15px; }
-    .main-footer p { font-size: 0.8rem; }
+    .main-footer { padding: 25px 15px; }
+    .main-footer p { font-size: 0.75rem; margin-bottom: 6px; }
+    .contact-links { gap: 15px; margin-top: 15px; }
+    .contact-links a { font-size: 0.85rem; }
 
     /* Nuevas secciones tablet */
     .videos-grid { grid-template-columns: repeat(2, 1fr); }
