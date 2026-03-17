@@ -50,6 +50,41 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.focus();
     });
 
+    // --- 2B. TABS DE FILTRO POR CATEGORÍA ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    let currentCategory = 'all';
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Actualizar botón activo
+            tabBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            currentCategory = this.getAttribute('data-category');
+            filterByCategory(currentCategory);
+        });
+    });
+
+    function filterByCategory(category) {
+        const cards = document.querySelectorAll('.card');
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        cards.forEach(card => {
+            const hasCategory = card.classList.contains('type-' + category);
+            const title = card.querySelector('h3').textContent.toLowerCase();
+            const description = card.querySelector('p').textContent.toLowerCase();
+            const matchesSearch = !searchTerm || title.includes(searchTerm) || description.includes(searchTerm);
+            
+            if ((category === 'all' || hasCategory) && matchesSearch) {
+                card.style.display = 'flex';
+                card.style.opacity = '1';
+            } else {
+                card.style.display = 'none';
+                card.style.opacity = '0';
+            }
+        });
+    }
+
     // --- 3. REGISTRO DE DESCARGAS (FIREBASE) ---
     const downloadCards = document.querySelectorAll('.card');
     downloadCards.forEach(card => {
