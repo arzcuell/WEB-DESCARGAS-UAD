@@ -617,21 +617,48 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // --- 11. VIDEO HOVER PREVIEW ---
+        // --- 11. VIDEO HOVER PREVIEW & CLICK PLAY ---
         const videoCards = document.querySelectorAll('.video-card');
         
         videoCards.forEach(card => {
             const video = card.querySelector('video');
+            const overlay = card.querySelector('.video-overlay i');
             
             if (video) {
                 card.addEventListener('mouseenter', () => {
-                    video.currentTime = 0;
-                    video.play().catch(() => {});
+                    if (!card.classList.contains('playing')) {
+                        video.currentTime = 0;
+                        video.play().catch(() => {});
+                    }
                 });
                 
                 card.addEventListener('mouseleave', () => {
-                    video.pause();
-                    video.currentTime = 0;
+                    if (!card.classList.contains('playing')) {
+                        video.pause();
+                        video.currentTime = 0;
+                    }
+                });
+                
+                card.addEventListener('click', () => {
+                    if (card.classList.contains('playing')) {
+                        video.pause();
+                        card.classList.remove('playing');
+                        overlay.className = 'fas fa-play';
+                    } else {
+                        videoCards.forEach(c => {
+                            if (c !== card) {
+                                c.classList.remove('playing');
+                                const v = c.querySelector('video');
+                                const ov = c.querySelector('.video-overlay i');
+                                if (v) { v.pause(); v.currentTime = 0; }
+                                if (ov) ov.className = 'fas fa-play';
+                            }
+                        });
+                        video.currentTime = 0;
+                        video.play().catch(() => {});
+                        card.classList.add('playing');
+                        overlay.className = 'fas fa-pause';
+                    }
                 });
             }
         });

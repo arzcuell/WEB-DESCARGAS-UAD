@@ -1046,7 +1046,16 @@ body {
     transition: opacity 0.3s ease;
 }
 
-.video-card:hover .video-preview video {
+.video-card:hover .video-preview video,
+.video-card.playing .video-preview video {
+    opacity: 1;
+}
+
+.video-card.playing .video-overlay {
+    opacity: 0.7;
+}
+
+.video-card.playing:hover .video-overlay {
     opacity: 1;
 }
 
