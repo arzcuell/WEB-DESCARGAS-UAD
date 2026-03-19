@@ -629,7 +629,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     const videoSrc = card.getAttribute('data-video');
                     const title = card.querySelector('h3').textContent;
                     
-                    modalVideo.querySelector('source').src = videoSrc;
+                    const sources = modalVideo.querySelectorAll('source');
+                    sources.forEach(source => {
+                        const ext = videoSrc.split('.').pop().toLowerCase();
+                        if (ext === 'mp4') source.type = 'video/mp4';
+                        else if (ext === 'webm') source.type = 'video/webm';
+                        else if (ext === 'mkv') source.type = 'video/x-matroska';
+                        source.src = videoSrc;
+                    });
                     modalVideo.load();
                     modalVideo.play().catch(err => {
                         console.error('Error playing video:', err);
