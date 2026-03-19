@@ -635,5 +635,38 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
+
+        // --- 12. FILTRO DE VIDEOS POR TIPO ---
+        const videoTabs = document.querySelectorAll('.videos-tabs .tab-btn');
+        
+        videoTabs.forEach(btn => {
+            btn.addEventListener('click', function() {
+                videoTabs.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                filterVideos(category);
+            });
+        });
+
+        function filterVideos(category) {
+            const cards = document.querySelectorAll('.video-card');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains('type-' + category)) {
+                    card.style.display = '';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
     }
 });

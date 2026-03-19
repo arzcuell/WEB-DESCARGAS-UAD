@@ -482,52 +482,167 @@
             <div class="section-header">
                 <span class="section-tag">MULTIMEDIA</span>
                 <h2>Videos Tutoriales</h2>
-                <p>Aprende a utilizar los módulos del sistema SIADM con nuestros videos explicativos</p>
+                <p>Aprende a utilizar los módulos del sistema SIADM y plataformas bancarias con nuestros videos explicativos</p>
             </div>
+
+            <div class="videos-tabs">
+                <button class="tab-btn active" data-category="all">Todos</button>
+                <button class="tab-btn" data-category="siadm"><i class="fas fa-server"></i> SIADM</button>
+                <button class="tab-btn" data-category="bdv"><i class="fas fa-university"></i> BDV</button>
+                <button class="tab-btn" data-category="bdt"><i class="fas fa-laptop-code"></i> BDT</button>
+                <button class="tab-btn" data-category="bt"><i class="fas fa-coins"></i> BT</button>
+            </div>
+
             <div class="videos-grid">
-                <div class="video-card" data-video="./assets/video/mod_tesoreria1.webm">
+                <!-- SIADM -->
+                <div class="video-card type-siadm" data-video="./assets/video/mod_tesoreria1.webm">
                     <div class="video-preview">
                         <video src="./assets/video/mod_tesoreria1.webm" muted loop preload="metadata"></video>
                         <div class="video-overlay">
                             <i class="fas fa-play"></i>
                         </div>
                     </div>
-                    <h3>Módulo de Tesorería</h3>
-                    <p>Gestión de fondos y movimientos de caja</p>
-                    <span class="video-duration"><i class="fas fa-clock"></i> 15:30</span>
+                    <div class="video-info">
+                        <h3>Módulo de Tesorería</h3>
+                        <p>Gestión de fondos y movimientos de caja en SIADM</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 15:30</span>
+                    </div>
                 </div>
-                <div class="video-card" data-video="./assets/video/welcome%20message.mp4">
+                <div class="video-card type-siadm" data-video="./assets/video/welcome%20message.mp4">
                     <div class="video-preview">
                         <video src="./assets/video/welcome%20message.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
                             <i class="fas fa-play"></i>
                         </div>
                     </div>
-                    <h3>Módulo de Contabilidad</h3>
-                    <p>Registro y control de operaciones contables</p>
-                    <span class="video-duration"><i class="fas fa-clock"></i> 22:45</span>
+                    <div class="video-info">
+                        <h3>Módulo de Contabilidad</h3>
+                        <p>Registro y control de operaciones contables</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 22:45</span>
+                    </div>
                 </div>
-                <div class="video-card" data-video="./assets/video/mod_tesoreria1.webm">
+                <div class="video-card type-siadm" data-video="./assets/video/mod_tesoreria1.webm">
                     <div class="video-preview">
                         <video src="./assets/video/mod_tesoreria1.webm" muted loop preload="metadata"></video>
                         <div class="video-overlay">
                             <i class="fas fa-play"></i>
                         </div>
                     </div>
-                    <h3>Módulo de Presupuesto</h3>
-                    <p>Planificación y ejecución presupuestaria</p>
-                    <span class="video-duration"><i class="fas fa-clock"></i> 18:20</span>
+                    <div class="video-info">
+                        <h3>Módulo de Presupuesto</h3>
+                        <p>Planificación y ejecución presupuestaria</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 18:20</span>
+                    </div>
                 </div>
-                <div class="video-card" data-video="./assets/video/welcome%20message.mp4">
+                <div class="video-card type-siadm" data-video="./assets/video/welcome%20message.mp4">
                     <div class="video-preview">
                         <video src="./assets/video/welcome%20message.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
                             <i class="fas fa-play"></i>
                         </div>
                     </div>
-                    <h3>Módulo de Pagos</h3>
-                    <p>Ordenación y ejecución de pagos</p>
-                    <span class="video-duration"><i class="fas fa-clock"></i> 12:15</span>
+                    <div class="video-info">
+                        <h3>Módulo de Pagos</h3>
+                        <p>Ordenación y ejecución de pagos</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 12:15</span>
+                    </div>
+                </div>
+
+                <!-- BDV -->
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/VIDEOTUTORIAL%20Carga%20y%20consulta%20de%20TXT.mp4">
+                    <div class="video-preview">
+                        <video src="./assets/video/videotutoriales/VIDEOTUTORIAL%20Carga%20y%20consulta%20de%20TXT.mp4" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Carga y Consulta de TXT</h3>
+                        <p>Tutorial para cargar y consultar archivos TXT en BDV</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 05:00</span>
+                    </div>
+                </div>
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/VIDEOTUTORIAL%20Consulta%20de%20estados%20de%20cuenta.mp4">
+                    <div class="video-preview">
+                        <video src="./assets/video/videotutoriales/VIDEOTUTORIAL%20Consulta%20de%20estados%20de%20cuenta.mp4" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Consulta de Estados de Cuenta</h3>
+                        <p>Cómo consultar estados de cuenta en BDV</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 04:30</span>
+                    </div>
+                </div>
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/VIDEOTUTORIAL%20Saldos%20del%20dia.mp4">
+                    <div class="video-preview">
+                        <video src="./assets/video/videotutoriales/VIDEOTUTORIAL%20Saldos%20del%20dia.mp4" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Saldos del Día</h3>
+                        <p>Consulta de saldos diarios en BDV</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 03:45</span>
+                    </div>
+                </div>
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/2025-01-24%20CENTRO%20DE%20CONFIANZA%20PARA%20MACROS.mkv">
+                    <div class="video-preview">
+                        <video src="./assets/video/videotutoriales/2025-01-24%20CENTRO%20DE%20CONFIANZA%20PARA%20MACROS.mkv" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Centro de Confianza para Macros</h3>
+                        <p>Configuración del centro de confianza para macros en BDV</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 08:20</span>
+                    </div>
+                </div>
+
+                <!-- BDT -->
+                <div class="video-card type-bdt" data-video="./assets/video/videotutoriales/videotutorial%20upload%20pagos.mp4">
+                    <div class="video-preview">
+                        <video src="./assets/video/videotutoriales/videotutorial%20upload%20pagos.mp4" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Upload de Pagos</h3>
+                        <p>Cómo subir archivos de pagos en BDT</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 06:00</span>
+                    </div>
+                </div>
+                <div class="video-card type-bdt" data-video="./assets/video/videotutoriales/ACTUALIZAR%20CUENTA.webm">
+                    <div class="video-preview">
+                        <video src="./assets/video/videotutoriales/ACTUALIZAR%20CUENTA.webm" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Actualizar Cuenta</h3>
+                        <p>Procedimiento para actualizar datos de cuenta en BDT</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 04:15</span>
+                    </div>
+                </div>
+
+                <!-- BT -->
+                <div class="video-card type-bt" data-video="./assets/video/mod_tesoreria1.webm">
+                    <div class="video-preview">
+                        <video src="./assets/video/mod_tesoreria1.webm" muted loop preload="metadata"></video>
+                        <div class="video-overlay">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Operaciones en Banco del Tesoro</h3>
+                        <p>Guía de operaciones básicas en BT</p>
+                        <span class="video-duration"><i class="fas fa-clock"></i> 10:00</span>
+                    </div>
                 </div>
             </div>
         </div>

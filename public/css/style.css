@@ -992,9 +992,18 @@ body {
     padding: 60px 0 80px;
 }
 
+.videos-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+    padding: 0 20px;
+}
+
 .videos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 25px;
     max-width: 1200px;
     margin: 0 auto;
@@ -1004,13 +1013,14 @@ body {
 .video-card {
     background: var(--bg-card);
     border-radius: 16px;
-    padding: 0;
     text-align: center;
     box-shadow: var(--shadow-sm);
     transition: var(--transition);
     border: 1px solid var(--border);
     cursor: pointer;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .video-card:hover {
@@ -1025,6 +1035,7 @@ body {
     aspect-ratio: 16/9;
     background: #000;
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .video-preview video {
@@ -1067,6 +1078,11 @@ body {
 
 .video-card .video-info {
     padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
 }
 
 .video-card h3 {
@@ -1091,6 +1107,7 @@ body {
     background: var(--bg-secondary);
     padding: 5px 12px;
     border-radius: 20px;
+    margin: 12px auto 0;
 }
 
 /* --- CONTACTS SECTION --- */
@@ -1837,6 +1854,15 @@ body {
     .file-meta { font-size: 0.8rem; }
     .carousel-track .news-card { min-width: 100% !important; }
     .carousel-wrapper { gap: 5px; }
+    
+    .videos-tabs {
+        gap: 8px;
+    }
+    .videos-tabs .tab-btn {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+    .videos-tabs .tab-btn i { display: none; }
     
     /* Nuevas secciones responsive */
     .videos-grid { grid-template-columns: 1fr; }
