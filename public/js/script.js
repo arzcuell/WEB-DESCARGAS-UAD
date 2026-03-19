@@ -616,5 +616,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.body.style.overflow = '';
             }
         });
+
+        // --- 11. VIDEO HOVER PREVIEW ---
+        const videoCards = document.querySelectorAll('.video-card');
+        
+        videoCards.forEach(card => {
+            const video = card.querySelector('video');
+            
+            if (video) {
+                card.addEventListener('mouseenter', () => {
+                    video.currentTime = 0;
+                    video.play().catch(() => {});
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+            }
+        });
     }
 });
