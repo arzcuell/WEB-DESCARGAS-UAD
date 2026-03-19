@@ -20,7 +20,7 @@
 
     <div class="video-modal" id="videoModal">
         <div class="video-modal-content">
-            <span class="video-modal-close">&times;</span>
+            <span class="video-modal-close" onclick="closeVideoModal()">&times;</span>
             <video id="modalVideo" controls autoplay>
                 <source src="" type="video/mp4">
                 <source src="" type="video/webm">
@@ -508,7 +508,7 @@
 
             <div class="videos-grid">
                 <!-- SIADM -->
-                <div class="video-card type-siadm" data-video="./assets/video/mod_tesoreria1.webm">
+                <div class="video-card type-siadm" data-video="./assets/video/mod_tesoreria1.webm" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/mod_tesoreria1.webm" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -521,9 +521,9 @@
                         <span class="video-duration"><i class="fas fa-clock"></i> 15:30</span>
                     </div>
                 </div>
-                <div class="video-card type-siadm" data-video="./assets/video/welcome%20message.mp4">
+                <div class="video-card type-siadm" data-video="./assets/video/welcome message.mp4" onclick="openVideoModal(this)">
                     <div class="video-preview">
-                        <video src="./assets/video/welcome%20message.mp4" muted loop preload="metadata"></video>
+                        <video src="./assets/video/welcome message.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
                             <i class="fas fa-play"></i>
                         </div>
@@ -547,9 +547,9 @@
                         <span class="video-duration"><i class="fas fa-clock"></i> 18:20</span>
                     </div>
                 </div>
-                <div class="video-card type-siadm" data-video="./assets/video/welcome%20message.mp4">
+                <div class="video-card type-siadm" data-video="./assets/video/welcome message.mp4" onclick="openVideoModal(this)">
                     <div class="video-preview">
-                        <video src="./assets/video/welcome%20message.mp4" muted loop preload="metadata"></video>
+                        <video src="./assets/video/welcome message.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
                             <i class="fas fa-play"></i>
                         </div>
@@ -562,7 +562,7 @@
                 </div>
 
                 <!-- BDV -->
-                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/carga-txt.mp4">
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/carga-txt.mp4" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/videotutoriales/carga-txt.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -575,7 +575,7 @@
                         <span class="video-duration"><i class="fas fa-clock"></i> 05:00</span>
                     </div>
                 </div>
-                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/estados-cuenta.mp4">
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/estados-cuenta.mp4" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/videotutoriales/estados-cuenta.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -588,7 +588,7 @@
                         <span class="video-duration"><i class="fas fa-clock"></i> 04:30</span>
                     </div>
                 </div>
-                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/saldos-dia.mp4">
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/saldos-dia.mp4" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/videotutoriales/saldos-dia.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -601,7 +601,7 @@
                         <span class="video-duration"><i class="fas fa-clock"></i> 03:45</span>
                     </div>
                 </div>
-                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/centro-confianza-macros.mkv">
+                <div class="video-card type-bdv" data-video="./assets/video/videotutoriales/centro-confianza-macros.mkv" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/videotutoriales/centro-confianza-macros.mkv" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -616,7 +616,7 @@
                 </div>
 
                 <!-- BDT -->
-                <div class="video-card type-bdt" data-video="./assets/video/videotutoriales/upload-pagos.mp4">
+                <div class="video-card type-bdt" data-video="./assets/video/videotutoriales/upload-pagos.mp4" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/videotutoriales/upload-pagos.mp4" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -629,7 +629,7 @@
                         <span class="video-duration"><i class="fas fa-clock"></i> 06:00</span>
                     </div>
                 </div>
-                <div class="video-card type-bdt" data-video="./assets/video/videotutoriales/actualizar-cuenta.webm">
+                <div class="video-card type-bdt" data-video="./assets/video/videotutoriales/actualizar-cuenta.webm" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/videotutoriales/actualizar-cuenta.webm" muted loop preload="metadata"></video>
                         <div class="video-overlay">
@@ -644,7 +644,7 @@
                 </div>
 
                 <!-- BT -->
-                <div class="video-card type-bt" data-video="./assets/video/mod_tesoreria1.webm">
+                <div class="video-card type-bt" data-video="./assets/video/mod_tesoreria1.webm" onclick="openVideoModal(this)">
                     <div class="video-preview">
                         <video src="./assets/video/mod_tesoreria1.webm" muted loop preload="metadata"></video>
                         <div class="video-overlay">

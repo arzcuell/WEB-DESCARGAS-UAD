@@ -1,3 +1,34 @@
+function openVideoModal(card) {
+    const videoSrc = card.getAttribute('data-video');
+    const title = card.querySelector('h3').textContent;
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    const titleEl = document.getElementById('modalVideoTitle');
+    
+    const sources = video.querySelectorAll('source');
+    const ext = videoSrc.split('.').pop().toLowerCase();
+    sources.forEach(source => {
+        if (ext === 'mp4') source.type = 'video/mp4';
+        else if (ext === 'webm') source.type = 'video/webm';
+        else if (ext === 'mkv') source.type = 'video/x-matroska';
+        source.src = videoSrc;
+    });
+    
+    video.load();
+    video.play().catch(e => console.log('Autoplay prevented:', e));
+    titleEl.textContent = title;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+    const modal = document.getElementById('videoModal');
+    const video = document.getElementById('modalVideo');
+    modal.classList.remove('active');
+    video.pause();
+    document.body.style.overflow = '';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.querySelector('.downloads-grid');
     const searchInput = document.getElementById('searchInput');
@@ -617,55 +648,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // --- 11. VIDEO MODAL PLAY ---
+        // --- 11. VIDEO MODAL CLOSE HANDLERS ---
         const videoModal = document.getElementById('videoModal');
         const modalVideo = document.getElementById('modalVideo');
-        const modalVideoTitle = document.getElementById('modalVideoTitle');
-        const modalClose = document.querySelector('.video-modal-close');
         
         if (videoModal && modalVideo) {
-            document.querySelectorAll('.video-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const videoSrc = card.getAttribute('data-video');
-                    const title = card.querySelector('h3').textContent;
-                    
-                    const sources = modalVideo.querySelectorAll('source');
-                    sources.forEach(source => {
-                        const ext = videoSrc.split('.').pop().toLowerCase();
-                        if (ext === 'mp4') source.type = 'video/mp4';
-                        else if (ext === 'webm') source.type = 'video/webm';
-                        else if (ext === 'mkv') source.type = 'video/x-matroska';
-                        source.src = videoSrc;
-                    });
-                    modalVideo.load();
-                    modalVideo.play().catch(err => {
-                        console.error('Error playing video:', err);
-                    });
-                    modalVideoTitle.textContent = title;
-                    videoModal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                });
-            });
-            
-            modalClose.addEventListener('click', () => {
-                videoModal.classList.remove('active');
-                modalVideo.pause();
-                document.body.style.overflow = '';
-            });
-            
             videoModal.addEventListener('click', (e) => {
-                if (e.target === videoModal) {
-                    videoModal.classList.remove('active');
-                    modalVideo.pause();
-                    document.body.style.overflow = '';
-                }
+                if (e.target === videoModal) closeVideoModal();
             });
             
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && videoModal.classList.contains('active')) {
-                    videoModal.classList.remove('active');
-                    modalVideo.pause();
-                    document.body.style.overflow = '';
+                    closeVideoModal();
                 }
             });
         }
