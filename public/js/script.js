@@ -617,51 +617,51 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // --- 11. VIDEO HOVER PREVIEW & CLICK PLAY ---
-        const videoCards = document.querySelectorAll('.video-card');
+        // --- 11. VIDEO MODAL PLAY ---
+        const videoModal = document.getElementById('videoModal');
+        const modalVideo = document.getElementById('modalVideo');
+        const modalVideoTitle = document.getElementById('modalVideoTitle');
+        const modalClose = document.querySelector('.video-modal-close');
         
-        videoCards.forEach(card => {
-            const video = card.querySelector('video');
-            const overlay = card.querySelector('.video-overlay i');
-            
-            if (video) {
-                card.addEventListener('mouseenter', () => {
-                    if (!card.classList.contains('playing')) {
-                        video.currentTime = 0;
-                        video.play().catch(() => {});
-                    }
-                });
-                
-                card.addEventListener('mouseleave', () => {
-                    if (!card.classList.contains('playing')) {
-                        video.pause();
-                        video.currentTime = 0;
-                    }
-                });
-                
+        if (videoModal && modalVideo) {
+            document.querySelectorAll('.video-card').forEach(card => {
                 card.addEventListener('click', () => {
-                    if (card.classList.contains('playing')) {
-                        video.pause();
-                        card.classList.remove('playing');
-                        overlay.className = 'fas fa-play';
-                    } else {
-                        videoCards.forEach(c => {
-                            if (c !== card) {
-                                c.classList.remove('playing');
-                                const v = c.querySelector('video');
-                                const ov = c.querySelector('.video-overlay i');
-                                if (v) { v.pause(); v.currentTime = 0; }
-                                if (ov) ov.className = 'fas fa-play';
-                            }
-                        });
-                        video.currentTime = 0;
-                        video.play().catch(() => {});
-                        card.classList.add('playing');
-                        overlay.className = 'fas fa-pause';
-                    }
+                    const videoSrc = card.getAttribute('data-video');
+                    const title = card.querySelector('h3').textContent;
+                    
+                    modalVideo.querySelector('source').src = videoSrc;
+                    modalVideo.load();
+                    modalVideo.play().catch(err => {
+                        console.error('Error playing video:', err);
+                    });
+                    modalVideoTitle.textContent = title;
+                    videoModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
                 });
-            }
-        });
+            });
+            
+            modalClose.addEventListener('click', () => {
+                videoModal.classList.remove('active');
+                modalVideo.pause();
+                document.body.style.overflow = '';
+            });
+            
+            videoModal.addEventListener('click', (e) => {
+                if (e.target === videoModal) {
+                    videoModal.classList.remove('active');
+                    modalVideo.pause();
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                    videoModal.classList.remove('active');
+                    modalVideo.pause();
+                    document.body.style.overflow = '';
+                }
+            });
+        }
 
         // --- 12. FILTRO DE VIDEOS POR TIPO ---
         const videoTabs = document.querySelectorAll('.videos-tabs .tab-btn');
