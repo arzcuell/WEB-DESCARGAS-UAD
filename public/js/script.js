@@ -29,6 +29,21 @@ function closeVideoModal() {
     document.body.style.overflow = '';
 }
 
+function openDivisionModal(division) {
+    const modal = document.getElementById('modal-' + division);
+    if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+function closeDivisionModal() {
+    document.querySelectorAll('.division-modal').forEach(modal => {
+        modal.classList.remove('active');
+    });
+    document.body.style.overflow = '';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.querySelector('.downloads-grid');
     const searchInput = document.getElementById('searchInput');
@@ -626,43 +641,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // --- 10. MODALES DE CONTACTOS ---
-        const divisionCards = document.querySelectorAll('.division-card');
-        const modals = document.querySelectorAll('.division-modal');
-        
-        divisionCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const division = card.getAttribute('data-division');
-                const modal = document.getElementById(`modal-${division}`);
-                if (modal) {
-                    modal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
-        
-        modals.forEach(modal => {
-            const closeBtn = modal.querySelector('.modal-close');
-            closeBtn.addEventListener('click', () => {
-                modal.classList.remove('active');
-                document.body.style.overflow = '';
-            });
-            
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                    document.body.style.overflow = '';
-                }
-            });
-        });
-        
-        // Cerrar con ESC
+        // --- 10. CERRAR MODALES CON ESC ---
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                modals.forEach(modal => {
-                    modal.classList.remove('active');
-                });
-                document.body.style.overflow = '';
+                closeDivisionModal();
+                closeVideoModal();
             }
         });
 

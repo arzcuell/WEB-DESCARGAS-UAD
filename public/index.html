@@ -686,62 +686,62 @@
                 <p>Selecciona una división para ver los contactos de los funcionarios</p>
             </div>
             <div class="contacts-grid">
-                <button class="division-card" data-division="tesoreria">
+                <button class="division-card" onclick="openDivisionModal('tesoreria')">
                     <div class="division-icon"><i class="fas fa-coins"></i></div>
                     <h3>Tesorería</h3>
                     <p>Gestión de fondos y movimientos de caja</p>
                 </button>
-                <button class="division-card" data-division="contabilidad">
+                <button class="division-card" onclick="openDivisionModal('contabilidad')">
                     <div class="division-icon"><i class="fas fa-calculator"></i></div>
                     <h3>Contabilidad</h3>
                     <p>Registro y control de operaciones</p>
                 </button>
-                <button class="division-card" data-division="pagos">
+                <button class="division-card" onclick="openDivisionModal('pagos')">
                     <div class="division-icon"><i class="fas fa-hand-holding-usd"></i></div>
                     <h3>Gestión de Pagos</h3>
                     <p>Ordenación y ejecución de pagos</p>
                 </button>
-                <button class="division-card" data-division="presupuesto">
+                <button class="division-card" onclick="openDivisionModal('presupuesto')">
                     <div class="division-icon"><i class="fas fa-chart-pie"></i></div>
                     <h3>Presupuesto</h3>
                     <p>Planificación y ejecución presupuestaria</p>
                 </button>
-                <button class="division-card" data-division="compras">
+                <button class="division-card" onclick="openDivisionModal('compras')">
                     <div class="division-icon"><i class="fas fa-shopping-cart"></i></div>
                     <h3>Compras y Contratos</h3>
                     <p>Procesos de adquisición</p>
                 </button>
-                <button class="division-card" data-division="siadm">
+                <button class="division-card" onclick="openDivisionModal('siadm')">
                     <div class="division-icon"><i class="fas fa-server"></i></div>
                     <h3>SIADM</h3>
                     <p>Sistema Integrado de Administración</p>
                 </button>
-                <button class="division-card" data-division="ggadmin">
+                <button class="division-card" onclick="openDivisionModal('ggadmin')">
                     <div class="division-icon"><i class="fas fa-building"></i></div>
                     <h3>Gerencia Gral. de Administración</h3>
                     <p>Dirección y coordinación general</p>
                 </button>
-                <button class="division-card" data-division="gfadmin">
+                <button class="division-card" onclick="openDivisionModal('gfadmin')">
                     <div class="division-icon"><i class="fas fa-briefcase"></i></div>
                     <h3>Gerencia Financiera Administrativa</h3>
                     <p>Gestión financiera y administrativa</p>
                 </button>
-                <button class="division-card" data-division="viaticos">
+                <button class="division-card" onclick="openDivisionModal('viaticos')">
                     <div class="division-icon"><i class="fas fa-plane"></i></div>
                     <h3>Viáticos</h3>
                     <p>Gestión de viáticos y pasajes</p>
                 </button>
-                <button class="division-card" data-division="bienes">
+                <button class="division-card" onclick="openDivisionModal('bienes')">
                     <div class="division-icon"><i class="fas fa-warehouse"></i></div>
                     <h3>Bienes Nacionales</h3>
                     <p>Control de inventario y bienes</p>
                 </button>
-                <button class="division-card" data-division="servicios">
+                <button class="division-card" onclick="openDivisionModal('servicios')">
                     <div class="division-icon"><i class="fas fa-concierge-bell"></i></div>
                     <h3>Servicios Generales</h3>
                     <p>Mantenimiento y servicios auxiliares</p>
                 </button>
-                <button class="division-card" data-division="transporte">
+                <button class="division-card" onclick="openDivisionModal('transporte')">
                     <div class="division-icon"><i class="fas fa-bus"></i></div>
                     <h3>Transporte</h3>
                     <p>Flota vehicular y logística</p>
@@ -751,9 +751,9 @@
     </section>
 
     <!-- Modales de Contactos -->
-    <div id="modal-tesoreria" class="division-modal">
+    <div id="modal-tesoreria" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-coins"></i></div>
                 <h2>Tesorería</h2>
@@ -783,9 +783,9 @@
         </div>
     </div>
 
-    <div id="modal-contabilidad" class="division-modal">
+    <div id="modal-contabilidad" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-calculator"></i></div>
                 <h2>Contabilidad</h2>
@@ -809,9 +809,9 @@
         </div>
     </div>
 
-    <div id="modal-pagos" class="division-modal">
+    <div id="modal-pagos" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-hand-holding-usd"></i></div>
                 <h2>Gestión de Pagos</h2>
@@ -835,9 +835,9 @@
         </div>
     </div>
 
-    <div id="modal-presupuesto" class="division-modal">
+    <div id="modal-presupuesto" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-chart-pie"></i></div>
                 <h2>Presupuesto</h2>
@@ -861,9 +861,9 @@
         </div>
     </div>
 
-    <div id="modal-compras" class="division-modal">
+    <div id="modal-compras" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-shopping-cart"></i></div>
                 <h2>Compras y Contratos</h2>
@@ -887,9 +887,9 @@
         </div>
     </div>
 
-    <div id="modal-siadm" class="division-modal">
+    <div id="modal-siadm" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-server"></i></div>
                 <h2>SIADM</h2>
@@ -913,9 +913,9 @@
         </div>
     </div>
 
-    <div id="modal-ggadmin" class="division-modal">
+    <div id="modal-ggadmin" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-building"></i></div>
                 <h2>Gerencia General de Administración</h2>
@@ -939,9 +939,9 @@
         </div>
     </div>
 
-    <div id="modal-gfadmin" class="division-modal">
+    <div id="modal-gfadmin" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-briefcase"></i></div>
                 <h2>Gerencia Financiera Administrativa</h2>
@@ -965,9 +965,9 @@
         </div>
     </div>
 
-    <div id="modal-viaticos" class="division-modal">
+    <div id="modal-viaticos" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-plane"></i></div>
                 <h2>Viáticos</h2>
@@ -991,9 +991,9 @@
         </div>
     </div>
 
-    <div id="modal-bienes" class="division-modal">
+    <div id="modal-bienes" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-warehouse"></i></div>
                 <h2>Bienes Nacionales</h2>
@@ -1017,9 +1017,9 @@
         </div>
     </div>
 
-    <div id="modal-servicios" class="division-modal">
+    <div id="modal-servicios" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-concierge-bell"></i></div>
                 <h2>Servicios Generales</h2>
@@ -1043,9 +1043,9 @@
         </div>
     </div>
 
-    <div id="modal-transporte" class="division-modal">
+    <div id="modal-transporte" class="division-modal" onclick="if(event.target===this)closeDivisionModal()">
         <div class="modal-content">
-            <button class="modal-close"><i class="fas fa-times"></i></button>
+            <button class="modal-close" onclick="closeDivisionModal()"><i class="fas fa-times"></i></button>
             <div class="modal-header">
                 <div class="modal-icon"><i class="fas fa-bus"></i></div>
                 <h2>Transporte</h2>
