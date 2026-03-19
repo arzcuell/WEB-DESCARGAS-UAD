@@ -35,6 +35,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const clearSearchBtn = document.getElementById('clearSearch');
     const heroBtn = document.querySelector('.btn-primary');
 
+    // --- 0. HAMBURGER MENU ---
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const navLinks = document.getElementById('navLinks');
+    
+    if (hamburgerBtn && navLinks) {
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+    }
+
     // --- 1. LÓGICA DE ORDENAMIENTO CRONOLÓGICO ---
     const sortCards = () => {
         const cards = Array.from(document.querySelectorAll('.card'));
