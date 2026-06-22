@@ -296,7 +296,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'ArrowRight') nextSlide();
         });
     }
-    window.addEventListener('resize', updateCarousel);
 
     // --- 7. BUSCADOR CLASIFICADOR PRESUPUESTARIO ---
     const classifierInput = document.getElementById('classifierInput');
